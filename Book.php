@@ -6,7 +6,9 @@ class Books {
     public $author;
     public $status;
 
-    function showAllBooks($title, $author, $status) {
-        
+    public $books = [];
+
+    function __construct() {
+        // 
     }
 }
