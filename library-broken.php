@@ -1,5 +1,7 @@
 <?php
 
+require_once('Book.php');
+
 $books = [
     1 => [
         'title' => 'The Great Gatsby',
@@ -17,7 +19,7 @@ $books = [
         'status' => 'not available'
     ],
     4 => [
-        'title' => 'Jelgava 94',
+        'title' => 'Jelgava 94', // Laba grāmata 
         'author' => 'Jānis Joņevs',
         'status' => 'available'
     ]
@@ -26,7 +28,7 @@ $books = [
 function addBook(&$books) {
     $title = readline("Enter title: ");
     $author = readline("Enter authors name: ");
-    $status = readline("Add a status: ");
+    $status = readline("Enter books status: ");
     $books[] = ['title' => $title, 'author' => $author, 'status' => $status];
 }
 
@@ -39,6 +41,14 @@ function displayBook($id, $book) {
     echo "ID: {$id} // Title: ". $book['title'] . " // Author: " . $book['author'] . " // Status: " . $book['status'] . "\n\n";
 }
 
+function setStatus(&$books) {
+    $id = readline("Enter the books ID to change the status: ");
+    $status = readline("Set the books status: ");
+    if (isset($books[$id['status']])) {
+        unset($books[$id['status']]);
+        $books[$id['status']] = $status;
+    }
+}
 
 echo "\n\nWelcome to the Library\n";
 
@@ -48,8 +58,9 @@ do {
     echo "2 - show a book\n";
     echo "3 - add a book\n";
     echo "4 - delete a book\n";
-    echo "5 - quit\n\n";
-    $choice = readline();
+    echo "5 - set a status\n";
+    echo "6 - quit\n\n";
+    $choice = readline("Choose an operation: ");
     
     switch ($choice) {
         case 1:
@@ -70,6 +81,9 @@ do {
             deleteBook($books);
             break;
         case 5:
+            setStatus($books);
+            break;
+        case 6:
             echo "Goodbye!\n";
             break;
         case 13:
