@@ -4,7 +4,7 @@ $books = [
     1 => [
         'title' => 'The Great Gatsby',
         'author' => 'F. Scott Fitzgerald',
-        'status' => 'unavailable'
+        'status' => 'not available'
     ],
     2 => [
         'title' => '1984',
@@ -14,7 +14,7 @@ $books = [
     3 => [
         'title' => 'Pride and Prejudice',
         'author' => 'Jane Austen',
-        'status' => 'unavailable'
+        'status' => 'not available'
     ],
     4 => [
         'title' => 'Jelgava 94',
@@ -48,8 +48,7 @@ do {
     echo "2 - show a book\n";
     echo "3 - add a book\n";
     echo "4 - delete a book\n";
-    echo "5 - set status\n";
-    echo "6 - quit\n\n";
+    echo "5 - quit\n\n";
     $choice = readline();
     
     switch ($choice) {
@@ -70,7 +69,7 @@ do {
         case 4:
             deleteBook($books);
             break;
-        case 6:
+        case 5:
             echo "Goodbye!\n";
             break;
         case 13:
